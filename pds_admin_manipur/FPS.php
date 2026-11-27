@@ -42,6 +42,7 @@ require('Header.php');
 								<span style="float:right;margin-top:10px;margin-right:13px"><button type="button" onclick="delete_all()"  class="btn btn-danger">Delete All</button></span>
 								<a href="FPSAdd.php" style="float:right;margin-top:10px;margin-right:13px"><button type="button" class="btn btn-success">Add New</button></a>
                                 <a href="api/BulkFPSDownloadEdit.php" style="float:right;margin-top:10px;margin-right:13px"><button type="button" class="btn btn-info">Download Data</button></a>
+                             <a href="api/LoadFPSData.php" onclick="return confirm('Are you sure you want to load FPS from API? This will refresh all FPS data.');" style="float:right;margin-top:10px;margin-right:13px"><button type="button" class="btn btn-primary">Load FPS</button></a>
                             
 								</br></br>
 								<div>

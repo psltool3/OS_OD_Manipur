@@ -1,0 +1,8 @@
+[2026-11-26 16:27:07] Admin User -> Reset Row Data | admin@pds | 14608337 - 127500300206 - FRice
+[2026-11-26 16:27:10] User -> Save Data | approve admin change no ->admin@pds| 14608337 - 127500300206 - FRice
+[2026-11-26 16:27:18] Admin User -> Reset Row Data | admin@pds | 14608337 - 127500300206 - FRice
+[2026-11-26 16:27:21] User -> Save Data | approve admin change yes ->admin@pds| 14608337 - 127500300206 - FRice
+[2026-11-26 16:27:31] Admin User -> Reset Row Data | admin@pds | 14608337 - 127500300206 - FRice
+[2026-11-26 17:04:52] User -> Save Data | approve admin change same (keep system generated) ->admin@pds| 14608337 - 127500300206 - FRice
+[2026-11-26 17:05:13] Admin User -> Reset Row Data | admin@pds | 14608337 - 127500300206 - FRice
+[2026-11-26 17:05:21] User -> Save Data | approve district change id ->admin@pds| 14608337 - 127500300206| 14608329

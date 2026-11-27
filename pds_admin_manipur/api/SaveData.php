@@ -58,8 +58,8 @@ foreach ($_POST as $key => $value) {
 		writeLog("User ->" ." Save Data | approve admin change yes ->". $_SESSION['user'] . "| " . $fromid . " - " . $toid . " - ". $commodity);
 	}
 	else if($value=="same"){
-		$query = "UPDATE " . $tablename . " SET approve_admin='no', district_change_approve='no', new_id_admin=NULL, new_name_admin=NULL, new_distance_admin=NULL, reason_admin=NULL WHERE from_id='$fromid' AND to_id='$toid' AND commodity='$commodity'";
-		writeLog("User ->" ." Save Data | approve admin change no ->". $_SESSION['user'] . "| " . $fromid . " - " . $toid . " - ". $commodity);
+		$query = "UPDATE " . $tablename . " SET approve_admin='yes', district_change_approve='no', new_id_admin=NULL, new_name_admin=NULL, new_distance_admin=NULL, reason_admin=NULL WHERE from_id='$fromid' AND to_id='$toid' AND commodity='$commodity'";
+		writeLog("User ->" ." Save Data | approve admin change same (keep system generated) ->". $_SESSION['user'] . "| " . $fromid . " - " . $toid . " - ". $commodity);
 	}
 	else if($value=="no"){
 		// this case will not fall as we have check for this in js

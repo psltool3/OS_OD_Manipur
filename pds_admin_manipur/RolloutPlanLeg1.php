@@ -136,7 +136,7 @@ require('Header.php');
 							</br></br>
 								<div style="float:right">
 									<button id="downloadCSV" class="btn btn-warning" style="margin-bottom: 10px;" type="button">Download CSV</button>
-									<button id="downloadXLSX" class="btn btn-success" style="margin-bottom: 10px;" type="button">Download XLSX</button>
+									<!-- <button id="downloadXLSX" class="btn btn-success" style="margin-bottom: 10px;" type="button">Download XLSX</button> -->
 									<button id="downloadPDF" class="btn btn-danger" style="margin-bottom: 10px;" type="button">Download PDF</button>
 									<!--<a href="OptimisedDataAllLeg1.php"><button class="btn btn-info" style="margin-bottom: 10px;" type="button">Previous Data</button></a>-->
 									</br>
@@ -289,6 +289,7 @@ require('Header.php');
 		}
 	});
 
+	/*
 	// Event listener for downloading XLSX
 	document.getElementById('downloadXLSX').addEventListener('click', async function() {
 		try {
@@ -301,6 +302,7 @@ require('Header.php');
 			console.error('Error downloading XLSX file:', error);
 		}
 	});
+	*/
 	
 	document.getElementById('downloadPDF').addEventListener('click', async function() {
 		try {

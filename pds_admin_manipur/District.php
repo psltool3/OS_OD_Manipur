@@ -47,8 +47,8 @@ require('Header.php');
                                         <thead>
                                             <tr>
 												<th style="font-size:16px">Name</th>
-                                                <th style="font-size:16px">Edit</th>
-                                                <th style="font-size:16px">Delete</th>
+                                                <!-- <th style="font-size:16px">Edit</th>
+                                                <th style="font-size:16px">Delete</th> -->
                                             </tr>
                                         </thead>
 										<tbody>
@@ -63,9 +63,9 @@ require('Header.php');
 											$temp_id = (string)$row['id'];
 											$name = $row['name'];
 
-											echo "<tr><td>{$row['name']}</td>".
-											 "<td> <button class='btn btn-warning btn-rounded' onclick=\"edit_entry('{$temp_id}')\">Edit</button></td>".
-											 "<td> <button class='btn btn-danger btn-rounded' onclick=\"delete_entry('{$temp_id}')\">Delete</button></td></tr>";
+											echo "<tr><td>{$row['name']}</td>";
+											//  "<td> <button class='btn btn-warning btn-rounded' onclick=\"edit_entry('{$temp_id}')\">Edit</button></td>".
+											//  "<td> <button class='btn btn-danger btn-rounded' onclick=\"delete_entry('{$temp_id}')\">Delete</button></td></tr>";
 
 										}
 

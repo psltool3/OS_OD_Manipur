@@ -43,7 +43,7 @@ require('Header.php');
 								<span style="float:right;margin-top:10px;margin-right:13px"><button type="button" onclick="delete_all()"  class="btn btn-danger">Delete All</button></span>
 								<a href="WarehouseAdd.php" style="float:right;margin-top:10px;margin-right:13px"><button type="button" class="btn btn-success">Add New</button></a>
                                 <a href="api/BulkWarehouseDownloadEdit.php" style="float:right;margin-top:10px;margin-right:13px"><button type="button" class="btn btn-info">Download Data</button></a>
-                            
+                              <a href="api/LoadWarehouseData.php" onclick="return confirm('Are you sure you want to load Warehouse from API? This will refresh all Warehouse data.');" style="float:right;margin-top:10px;margin-right:13px"><button type="button" class="btn btn-primary">Load Warehouse</button></a>
                                 <div class="panel-body">
                                  <div class="table-responsive">
                                     <table id="export_table" class="table datatable">

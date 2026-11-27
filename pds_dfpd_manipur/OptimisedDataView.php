@@ -99,7 +99,7 @@ $tablename1 = "optimiseddata_".$id;
                                 </div>
 								<div style="float:right" style="margin:10px">
 									<button id="downloadCSV" class="btn btn-warning" style="margin-bottom: 10px;" type="button">Download CSV</button>
-									<button id="downloadXLSX" class="btn btn-success" style="margin-bottom: 10px;" type="button">Download XLSX</button>
+									<!-- <button id="downloadXLSX" class="btn btn-success" style="margin-bottom: 10px;" type="button">Download XLSX</button> -->
 								</div>
 								<div class="row" style="margin-top:30px;float:left">
 									<div class="col-md-8">
@@ -213,6 +213,7 @@ $tablename1 = "optimiseddata_".$id;
 			}
 		});
 
+		/*
 		// Event listener for downloading XLSX
 		document.getElementById('downloadXLSX').addEventListener('click', async function() {
 			try {
@@ -226,6 +227,7 @@ $tablename1 = "optimiseddata_".$id;
 				console.error('Error downloading XLSX file:', error);
 			}
 		});
+		*/
 
 		// Event listener for downloading PDF
 		/*document.getElementById('downloadPDF').addEventListener('click', async function() {

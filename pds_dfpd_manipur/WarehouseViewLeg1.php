@@ -47,7 +47,7 @@ $tablename = "warehouse_leg1_".$id;
                                 </div>
 								<div style="float:right; margin:10px">
 									<button id="downloadCSV" class="btn btn-warning" style="margin-bottom: 10px;" type="button">Download CSV</button>
-									<button id="downloadXLSX" class="btn btn-success" style="margin-bottom: 10px;" type="button">Download XLSX</button>
+									<!-- <button id="downloadXLSX" class="btn btn-success" style="margin-bottom: 10px;" type="button">Download XLSX</button> -->
 								</div>
                                 <div class="panel-body">
                                  <div class="table-responsive">
@@ -154,6 +154,7 @@ $tablename = "warehouse_leg1_".$id;
 			}
 		});
 
+		/*
 		document.getElementById('downloadXLSX').addEventListener('click', async function() {
 			try {
 				var tableName = '<?php echo $tablename ?>';
@@ -164,6 +165,7 @@ $tablename = "warehouse_leg1_".$id;
 				console.error('Error downloading XLSX file:', error);
 			}
 		});
+		*/
 
 		function downloadFile(blob, fileName) {
 			const url = window.URL.createObjectURL(blob);

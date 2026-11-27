@@ -56,7 +56,7 @@ if (isset($_GET['format'])) {
 				$row["from_name"] = $row['new_name_admin'];
 				$row["distance"] = $row['new_distance_admin'];
 			}
-			else if(($row['new_id_district']!=null and $row['new_id_district']!="" and $row['new_id_district']!="0") and $row['approve_admin']=="yes"){
+			else if(($row['new_id_district']!=null and $row['new_id_district']!="" and $row['new_id_district']!="0") and ($row['district_change_approve']=="yes" or ($row['approve_admin']=="yes" and (!isset($row['district_change_approve']) or $row['district_change_approve']!="no")))){
 				$new_id = $row['new_id_district'];
 				$query_warehouse = "SELECT latitude,longitude,district FROM warehouse WHERE id='$new_id'";
 				$result_warehouse = mysqli_query($con,$query_warehouse);

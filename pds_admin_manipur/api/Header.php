@@ -191,6 +191,6 @@
 			 <script>
 			// Function to display error message after 10 seconds
 			setTimeout(function() {
-				document.getElementById("error-message").innerHTML = "You Have Following Error :";
+				document.getElementById("error-message").innerHTML = "Data is being loaded :";
 			}, 5000); // 10 seconds delay
 		</script>

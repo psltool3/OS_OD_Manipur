@@ -13,8 +13,8 @@ use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 if (isset($_GET['format'])) {
     $format = strtolower(trim($_GET['format']));
 
-    $columns = ["scenario","from","from_state","from_id","from_name","from_district","from_lat","from_long","to","to_state","to_id","to_name","to_district","to_lat","to_long","commodity","quantity","distance"];
-    $columns_pdf = ["scenario","from","from_id","from_name","from_district","from_lat","from_long","to","to_id","to_name","to_district","to_lat","to_long","commodity","quantity","distance"];
+    $columns = ["scenario","from","from_state","from_id","from_name","from_district","from_lat","from_long","to","to_state","to_id","to_name","to_district","to_lat","to_long","commodity","quantity","distance","Remarks"];
+    $columns_pdf = ["scenario","from","from_id","from_name","from_district","from_lat","from_long","to","to_id","to_name","to_district","to_lat","to_long","commodity","quantity","distance","Remarks"];
 
     $month = "";
     $year = "";
@@ -152,6 +152,10 @@ if (isset($_GET['format'])) {
                 $row["distance"] = $row['new_distance_district'];
             }
 
+            // Populate Remarks from Reason for not Approve (reason_admin, or fallback to reason_district)
+            $remarks = !empty($row['reason_admin']) ? $row['reason_admin'] : (!empty($row['reason_district']) ? $row['reason_district'] : '');
+            $row["Remarks"] = $remarks;
+
             $temp = array();
             for ($i = 0; $i < count($columns); $i++) {
                 array_push($temp, isset($row[$columns[$i]]) ? $row[$columns[$i]] : '');
@@ -175,28 +179,6 @@ if (isset($_GET['format'])) {
             fputcsv($output, $row);
         }
         fclose($output);
-    }
-
-    function addRow($pdf, $row, $colWidth, $isHeader = false) {
-        global $originalColWidth;
-        $pdf->SetFillColor($isHeader ? 200 : 255, $isHeader ? 220 : 255, $isHeader ? 255 : 255);
-        $i = 0;
-        foreach ($row as $col) {
-            $i = $i + 1;
-            if ($i == 10) {
-                $colWidth = $originalColWidth * 3;
-            } else {
-                $colWidth = $originalColWidth;
-            }
-            $fontSize = 10;
-            $pdf->SetFont('Arial', $isHeader ? 'B' : '', $fontSize);
-            while ($pdf->GetStringWidth($col) > $colWidth - 2 && $fontSize > 1) {
-                $fontSize -= 1;
-                $pdf->SetFont('Arial', $isHeader ? 'B' : '', $fontSize);
-            }
-            $pdf->Cell($colWidth, 8, $col, 1, 0, 'C', true);
-        }
-        $pdf->Ln();
     }
 
     switch ($format) {
@@ -232,23 +214,191 @@ if (isset($_GET['format'])) {
             require('fpdf/fpdf.php');
 
             $pdf = new FPDF('L', 'mm', 'A4');
+            $pdf->SetMargins(8.5, 8, 8.5);
+            $pdf->SetAutoPageBreak(false);
             $pdf->AddPage();
-            $pdf->SetFont('Arial', 'B', 15);
 
-            $pageWidth = $pdf->GetPageWidth() - 20; // Subtract margins (10 mm each side)
-            $numCols = count($tableData_pdf[0]) + 2;
-            $colWidth = $pageWidth / $numCols;
-            $originalColWidth = $colWidth;
+            $headerLabelsMap = [
+                "scenario" => "Scenario",
+                "from" => "From",
+                "from_id" => "From ID",
+                "from_name" => "From Name",
+                "from_district" => "From Dist",
+                "from_lat" => "From Lat",
+                "from_long" => "From Long",
+                "to" => "To",
+                "to_id" => "To ID",
+                "to_name" => "To Name",
+                "to_district" => "To Dist",
+                "to_lat" => "To Lat",
+                "to_long" => "To Long",
+                "commodity" => "Commodity",
+                "quantity" => "Qty(Qtl)",
+                "distance" => "Dist(Km)",
+                "Remarks" => "Remarks",
+                "status" => "Status"
+            ];
 
-            addRow($pdf, $tableData_pdf[0], $colWidth, true);
+            // Column width allocation for PDF (total: 280mm, with 40mm fixed width for Remarks)
+            $colWidthMap = [
+                "scenario" => 15,
+                "from" => 9,
+                "from_id" => 15,
+                "from_name" => 22,
+                "from_district" => 15,
+                "from_lat" => 13,
+                "from_long" => 13,
+                "to" => 8,
+                "to_id" => 20,
+                "to_name" => 30,
+                "to_district" => 15,
+                "to_lat" => 13,
+                "to_long" => 13,
+                "commodity" => 14,
+                "quantity" => 13,
+                "distance" => 12,
+                "Remarks" => 40, // FIXED WIDTH FOR REMARKS
+                "status" => 13
+            ];
 
-            $rowHeight = 8;
-            for ($i = 1; $i < count($tableData_pdf); $i++) {
-                if ($pdf->GetY() + $rowHeight > $pdf->GetPageHeight() - 10) {
-                    $pdf->AddPage();
-                    addRow($pdf, $tableData_pdf[0], $colWidth, true);
+            $pdfHeaders = [];
+            $colWidths = [];
+            foreach ($columns_pdf as $colKey) {
+                $pdfHeaders[] = $headerLabelsMap[$colKey] ?? $colKey;
+                $colWidths[] = $colWidthMap[$colKey] ?? 14;
+            }
+
+            // Center table horizontally on page
+            $totalTableWidth = array_sum($colWidths);
+            $pageWidth = $pdf->GetPageWidth();
+            $horizontalMargin = max(5, ($pageWidth - $totalTableWidth) / 2);
+            $pdf->SetMargins($horizontalMargin, 8, $horizontalMargin);
+            $pdf->SetXY($horizontalMargin, 8);
+
+            if (!function_exists('getWrappedLines')) {
+                function getWrappedLines($pdf, $text, $width) {
+                    $text = trim((string)$text);
+                    if ($text === '') {
+                        return [''];
+                    }
+                    $paragraphs = explode("\n", str_replace(["\r\n", "\r"], "\n", $text));
+                    $lines = [];
+                    foreach ($paragraphs as $para) {
+                        $words = preg_split('/\s+/', $para);
+                        $currentLine = '';
+                        foreach ($words as $word) {
+                            if ($word === '') continue;
+                            if ($pdf->GetStringWidth($word) > $width - 1.5) {
+                                if ($currentLine !== '') {
+                                    $lines[] = $currentLine;
+                                    $currentLine = '';
+                                }
+                                $sub = '';
+                                for ($c = 0; $c < strlen($word); $c++) {
+                                    $char = $word[$c];
+                                    if ($pdf->GetStringWidth($sub . $char) <= $width - 1.5) {
+                                        $sub .= $char;
+                                    } else {
+                                        if ($sub !== '') $lines[] = $sub;
+                                        $sub = $char;
+                                    }
+                                }
+                                $currentLine = $sub;
+                                continue;
+                            }
+                            $testLine = ($currentLine === '') ? $word : $currentLine . ' ' . $word;
+                            if ($pdf->GetStringWidth($testLine) <= $width - 1.5) {
+                                $currentLine = $testLine;
+                            } else {
+                                if ($currentLine !== '') {
+                                    $lines[] = $currentLine;
+                                }
+                                $currentLine = $word;
+                            }
+                        }
+                        if ($currentLine !== '') {
+                            $lines[] = $currentLine;
+                        }
+                    }
+                    return count($lines) > 0 ? $lines : [''];
                 }
-                addRow($pdf, $tableData_pdf[$i], $colWidth);
+            }
+
+            if (!function_exists('printPdfRow')) {
+                function printPdfRow($pdf, $row, $colWidths, $isHeader = false, $rowIdx = 0, $headerRow = []) {
+                    $fontSize = $isHeader ? 6 : 5.8;
+                    $fontStyle = $isHeader ? 'B' : '';
+                    $lineHeight = 3.2;
+                    $minHeight = $isHeader ? 7.5 : 6;
+
+                    $pdf->SetFont('Arial', $fontStyle, $fontSize);
+
+                    $cellLines = [];
+                    $maxLines = 1;
+                    foreach ($row as $idx => $val) {
+                        $w = $colWidths[$idx] ?? 14;
+                        $lines = getWrappedLines($pdf, $val, $w);
+                        $cellLines[$idx] = $lines;
+                        if (count($lines) > $maxLines) {
+                            $maxLines = count($lines);
+                        }
+                    }
+
+                    $rowHeight = max($minHeight, ($maxLines * $lineHeight) + 2.5);
+
+                    // Auto page break with header repetition
+                    if ($pdf->GetY() + $rowHeight > $pdf->GetPageHeight() - 10) {
+                        $pdf->AddPage();
+                        if (!empty($headerRow)) {
+                            printPdfRow($pdf, $headerRow, $colWidths, true, 0, $headerRow);
+                        }
+                    }
+
+                    $startX = $pdf->GetX();
+                    $startY = $pdf->GetY();
+
+                    if ($isHeader) {
+                        $pdf->SetFillColor(218, 232, 252);
+                        $pdf->SetTextColor(20, 30, 55);
+                        $pdf->SetDrawColor(160, 180, 210);
+                    } else {
+                        if ($rowIdx % 2 == 1) {
+                            $pdf->SetFillColor(248, 250, 252);
+                        } else {
+                            $pdf->SetFillColor(255, 255, 255);
+                        }
+                        $pdf->SetTextColor(30, 30, 30);
+                        $pdf->SetDrawColor(210, 215, 225);
+                    }
+
+                    $currentX = $startX;
+                    foreach ($row as $idx => $val) {
+                        $w = $colWidths[$idx] ?? 14;
+                        $pdf->Rect($currentX, $startY, $w, $rowHeight, 'DF');
+
+                        $lines = $cellLines[$idx];
+                        $textBlockHeight = count($lines) * $lineHeight;
+                        $textStartY = $startY + ($rowHeight - $textBlockHeight) / 2;
+
+                        $pdf->SetFont('Arial', $fontStyle, $fontSize);
+                        foreach ($lines as $lIdx => $lText) {
+                            $pdf->SetXY($currentX + 0.5, $textStartY + ($lIdx * $lineHeight));
+                            $pdf->Cell($w - 1, $lineHeight, $lText, 0, 0, 'C');
+                        }
+
+                        $currentX += $w;
+                    }
+
+                    $pdf->SetXY($startX, $startY + $rowHeight);
+                }
+            }
+
+            // Print header row
+            printPdfRow($pdf, $pdfHeaders, $colWidths, true, 0, $pdfHeaders);
+
+            // Print data rows
+            for ($i = 1; $i < count($tableData_pdf); $i++) {
+                printPdfRow($pdf, $tableData_pdf[$i], $colWidths, false, $i - 1, $pdfHeaders);
             }
 
             header('Content-Type: application/pdf');

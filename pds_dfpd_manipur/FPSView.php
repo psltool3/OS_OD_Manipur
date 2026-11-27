@@ -45,7 +45,7 @@ if (isset($_POST['step']) && $_POST['step'] == "leg1") {
                                 </div>
 								<div style="float:right" style="margin:10px">
 									<button id="downloadCSV" class="btn btn-warning" style="margin-bottom: 10px;" type="button">Download CSV</button>
-									<button id="downloadXLSX" class="btn btn-success" style="margin-bottom: 10px;" type="button">Download XLSX</button>
+									<!-- <button id="downloadXLSX" class="btn btn-success" style="margin-bottom: 10px;" type="button">Download XLSX</button> -->
 								</div>
                                 <div class="panel-body">
                                  <div class="table-responsive">
@@ -144,6 +144,7 @@ if (isset($_POST['step']) && $_POST['step'] == "leg1") {
 			}
 		});
 
+		/*
 		// Event listener for downloading XLSX
 		document.getElementById('downloadXLSX').addEventListener('click', async function() {
 			try {
@@ -155,6 +156,7 @@ if (isset($_POST['step']) && $_POST['step'] == "leg1") {
 				console.error('Error downloading XLSX file:', error);
 			}
 		});
+		*/
 
 		// Event listener for downloading PDF
 		document.getElementById('downloadPDF').addEventListener('click', async function() {

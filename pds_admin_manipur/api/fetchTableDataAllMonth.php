@@ -38,10 +38,10 @@ while($row = mysqli_fetch_array($result))
 	$temp["applicable"] = $row["applicable"];
 	$temp["last_updated"] = $row["last_updated"];
 	array_push($response,$temp);
-	$query_count = "SELECT * FROM optimiseddata_".$row["id"]." WHERE approve_admin<>'yes' OR approve_admin IS NULL";
-	$result_count = mysqli_query($con,$query_count);
-	$numrows_count = mysqli_num_rows($result_count);
-	if($numrows_count!=0){
+	$query_approve = "SELECT 1 FROM optimiseddata_".$row["id"]." WHERE (approve_admin NOT IN ('yes', 'no') OR approve_admin IS NULL) OR (approve_district NOT IN ('yes', 'no') OR approve_district IS NULL) LIMIT 1";
+	$result_approve = mysqli_query($con,$query_approve);
+	$numrows_approve = mysqli_num_rows($result_approve);
+	if($numrows_approve != 0){
 		$message = "Please approve all tags of leg2 first";
 	}
 }
@@ -58,7 +58,7 @@ if(count($response)==0 && !empty($prev_month)){
         $temp["applicable"] = $row["applicable"];
         $temp["last_updated"] = $row["last_updated"];
         array_push($response,$temp);
-        $query_approve = "SELECT * FROM optimiseddata_".$row["id"]." WHERE approve_admin<>'yes' OR approve_admin IS NULL";
+        $query_approve = "SELECT 1 FROM optimiseddata_".$row["id"]." WHERE (approve_admin NOT IN ('yes', 'no') OR approve_admin IS NULL) OR (approve_district NOT IN ('yes', 'no') OR approve_district IS NULL) LIMIT 1";
         $result_approve = mysqli_query($con,$query_approve);
         $numrows_approve = mysqli_num_rows($result_approve);
         if($numrows_approve != 0){
@@ -68,7 +68,7 @@ if(count($response)==0 && !empty($prev_month)){
 }
 
 if(count($response)==0){
-	$message = "First optimized the leg2 for this month or previous month";
+	$message = "Please check that L2 is run for the right month";
 }
 $response_data["data"] = $response;
 $response_data["message"] = $message;
