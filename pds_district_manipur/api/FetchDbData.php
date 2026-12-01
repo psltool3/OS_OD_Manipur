@@ -28,12 +28,30 @@ $to_id = "";
 $data = array();
 $warehouse = array();
 
-if($rolled_out != "1"){
-	$query_warehouse = "SELECT * from warehouse WHERE district='$district' ";
-	$result_warehouse = mysqli_query($con,$query_warehouse);
-	while($row_warehouse = mysqli_fetch_array($result_warehouse)){
-		$warehouse[] = $row_warehouse;
+$warehouse_table = "warehouse_" . $id;
+$wh_check = !empty($id) ? mysqli_query($con, "SHOW TABLES LIKE '$warehouse_table'") : false;
+if ((!$wh_check || mysqli_num_rows($wh_check) == 0) && !empty($id)) {
+	$lower_wh_table = "warehouse_" . strtolower($id);
+	$wh_check_lower = mysqli_query($con, "SHOW TABLES LIKE '$lower_wh_table'");
+	if ($wh_check_lower && mysqli_num_rows($wh_check_lower) > 0) {
+		$warehouse_table = $lower_wh_table;
+		$wh_check = $wh_check_lower;
 	}
+}
+
+$use_snapshot_wh = ($wh_check && mysqli_num_rows($wh_check) > 0);
+$wh_source_table = $use_snapshot_wh ? $warehouse_table : "warehouse";
+
+$query_warehouse = "SELECT * from " . $wh_source_table . " WHERE district='$district' AND active='1'";
+$result_warehouse = mysqli_query($con, $query_warehouse);
+if (!$result_warehouse) {
+	$result_warehouse = mysqli_query($con, "SELECT * from " . $wh_source_table . " WHERE district='$district'");
+}
+while($result_warehouse && $row_warehouse = mysqli_fetch_array($result_warehouse)){
+	$warehouse[] = $row_warehouse;
+}
+
+if($rolled_out != "1"){
 	$resultarray = [];
 	$resultarray["data"] = array();
 	$resultarray["warehouse"] = $warehouse;
@@ -129,11 +147,6 @@ while($row = mysqli_fetch_array($result))
 	$data[] = $row;
 }
 
-$query_warehouse = "SELECT * from warehouse WHERE district='$district' ";
-$result_warehouse = mysqli_query($con,$query_warehouse);
-while($row_warehouse = mysqli_fetch_array($result_warehouse)){
-	$warehouse[] = $row_warehouse;
-}
 $resultarray = [];
 if($data==null){
 	$data = array();

@@ -120,10 +120,33 @@ if ($result && $result->num_rows > 0) {
 		$data[] = $row;
 	}
 
-	$query_warehouse = "SELECT id from warehouse WHERE active='1'";
-	$result_warehouse = mysqli_query($con,$query_warehouse);
-	while($row_warehouse = mysqli_fetch_assoc($result_warehouse)){
-		$warehouse[] = $row_warehouse;
+	$warehouse = array();
+	$warehouse_table = "warehouse_" . $id;
+	$wh_check = !empty($id) ? mysqli_query($con, "SHOW TABLES LIKE '$warehouse_table'") : false;
+	if ((!$wh_check || mysqli_num_rows($wh_check) == 0) && !empty($id)) {
+		$lower_wh_table = "warehouse_" . strtolower($id);
+		$wh_check_lower = mysqli_query($con, "SHOW TABLES LIKE '$lower_wh_table'");
+		if ($wh_check_lower && mysqli_num_rows($wh_check_lower) > 0) {
+			$warehouse_table = $lower_wh_table;
+			$wh_check = $wh_check_lower;
+		}
+	}
+
+	if ($wh_check && mysqli_num_rows($wh_check) > 0) {
+		$query_warehouse = "SELECT id FROM " . $warehouse_table . " WHERE active='1'";
+		$result_warehouse = mysqli_query($con, $query_warehouse);
+		if (!$result_warehouse) {
+			$result_warehouse = mysqli_query($con, "SELECT id FROM " . $warehouse_table);
+		}
+	} else {
+		$query_warehouse = "SELECT id from warehouse WHERE active='1'";
+		$result_warehouse = mysqli_query($con, $query_warehouse);
+	}
+
+	if ($result_warehouse) {
+		while ($row_warehouse = mysqli_fetch_assoc($result_warehouse)) {
+			$warehouse[] = $row_warehouse;
+		}
 	}
 	$resultarray = [];
 	if($data==null){

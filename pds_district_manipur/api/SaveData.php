@@ -41,10 +41,32 @@ foreach ($_POST as $key => $value) {
 		writeLog("District User ->" ." Save Data | approve district change no ->". $_SESSION['district_user'] . "| " . $fromid . " - " . $toid . " - " . $commodity);
 	}
 	else{
-		$query_name = "SELECT name FROM warehouse WHERE id='$value'";
-		$result_name = mysqli_query($con,$query_name);
-		$row_name = mysqli_fetch_assoc($result_name);
-		$name = $row_name['name'];
+		$warehouse_table = "warehouse_" . $id;
+		$wh_check = !empty($id) ? mysqli_query($con, "SHOW TABLES LIKE '$warehouse_table'") : false;
+		if ((!$wh_check || mysqli_num_rows($wh_check) == 0) && !empty($id)) {
+			$lower_wh_table = "warehouse_" . strtolower($id);
+			$wh_check_lower = mysqli_query($con, "SHOW TABLES LIKE '$lower_wh_table'");
+			if ($wh_check_lower && mysqli_num_rows($wh_check_lower) > 0) {
+				$warehouse_table = $lower_wh_table;
+				$wh_check = $wh_check_lower;
+			}
+		}
+		$name = "";
+		if ($wh_check && mysqli_num_rows($wh_check) > 0) {
+			$result_name = mysqli_query($con, "SELECT name FROM " . $warehouse_table . " WHERE id='$value'");
+			if ($result_name && mysqli_num_rows($result_name) > 0) {
+				$row_name = mysqli_fetch_assoc($result_name);
+				$name = $row_name['name'];
+			}
+		}
+		if ($name === "") {
+			$query_name = "SELECT name FROM warehouse WHERE id='$value'";
+			$result_name = mysqli_query($con,$query_name);
+			if ($result_name && mysqli_num_rows($result_name) > 0) {
+				$row_name = mysqli_fetch_assoc($result_name);
+				$name = $row_name['name'];
+			}
+		}
 		$reason = $_POST[$key."_idreason"];
 		$distance = $_POST[$key."_iddistance"];
 		$query = "UPDATE " . $tablename . " SET new_id_district='$value', new_name_district='$name', approve_district='yes', new_distance_district='$distance', reason_district='$reason' WHERE from_id='$fromid' AND to_id='$toid'";

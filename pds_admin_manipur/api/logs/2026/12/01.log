@@ -1,0 +1,6 @@
+[2026-12-01 10:26:30] Admin User -> Reset Row Data | admin@pds | 14608337 - 127500100088 - FRice
+[2026-12-01 10:28:26] Admin User -> Reset Row Data | admin@pds | 14608337 - 127500300206 - FRice
+[2026-12-01 10:28:27] Admin User -> Reset Row Data | admin@pds | 14608337 - 127500300206 - FRice
+[2026-12-01 10:32:43] User -> Warehouse added ->admin@pds| Requested JSON -> {"name":"Akshay","type":"motorable","latitude":"10","storage":"89","district":"BISHNUPUR","id":"1111111","warehousetype":"swc","longitude":"89"}
+[2026-12-01 10:33:09] User -> Warehouse deleted -> admin@pds| Requested JSON -> {"uid":"WH_6b0e54f39a87"} | Akshay
+[2026-12-01 10:51:35] User -> Warehouse added ->admin@pds| Requested JSON -> {"name":"erfgerggg","type":"motorable","latitude":"11","storage":"89","district":"BISHNUPUR","id":"11111","warehousetype":"swc","longitude":"89"}
