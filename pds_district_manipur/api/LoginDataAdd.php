@@ -54,7 +54,7 @@ if ($numrows == 1) {
     echo "Error : Username already exists";
 } else if ($numrows == 0) {
     // Insert the new user with the hashed password
-    $query1 = "INSERT INTO login (username, password, uid, role, verified) VALUES ('" . $newPerson->getUsername() . "','" . $newPerson->getPassword() . "','$uid','" . strtolower($newPerson->getRole()) . "','0')";
+    $query1 = "INSERT INTO login (username, password, uid, role, verified, token, lastlogin, permission) VALUES ('" . $newPerson->getUsername() . "','" . $newPerson->getPassword() . "','$uid','" . strtolower($newPerson->getRole()) . "','0', '', '', '')";
     mysqli_query($con, $query1);
 
     mysqli_close($con);

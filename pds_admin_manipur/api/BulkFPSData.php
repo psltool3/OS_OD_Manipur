@@ -107,7 +107,7 @@ try{
 		$longitude = -1;
 		$latitude = -1;
 		$active = -1;
-		while (($column = fgetcsv($file, 10000, ",")) !== FALSE) {
+		while (($column = fgetcsv($file, 10000, ",", '"', "")) !== FALSE) {
 			if($i>0){
 				if($district<0 or $name<0 or $id<0 or $type<0 or $demand<0 or $latitude<0 or $longitude<0 or $active<0){
 					echo "Error : You have modified Template Header, please check";
@@ -213,7 +213,7 @@ try{
 			$longitude = -1;
 			$latitude = -1;
 			$active = -1;
-			while (($column = fgetcsv($file, 10000, ",")) !== FALSE) {
+			while (($column = fgetcsv($file, 10000, ",", '"', "")) !== FALSE) {
 				if($i>0){
 					if($district<0 or $name<0 or $id<0 or $type<0 or $demand<0 or $latitude<0 or $longitude<0 or $active<0){
 						echo "Error : You have modified Template Header, please check";

@@ -258,7 +258,7 @@ if (isset($_GET['format'])) {
 function outputCSV($data) {
     $output = fopen('php://output', 'w');
     foreach ($data as $row) {
-        fputcsv($output, $row);
+        fputcsv($output, $row, ",", '"', "");
     }
     fclose($output);
 }
