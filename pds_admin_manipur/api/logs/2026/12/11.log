@@ -1,0 +1,2 @@
+[2026-12-11 12:37:19] User -> User Add ->admin@pds| Requested JSON -> {"newusername":"admin1@pds","district":"admin","newpassword":"Admin1@12"} | admin1@pds
+[2026-12-11 12:37:23] User -> Delete User ->admin@pds| Requested JSON -> {"uid":"6b1ba12733300"} | admin1@pds

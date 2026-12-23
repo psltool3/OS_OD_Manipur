@@ -13,8 +13,10 @@ foreach ($_POST as $key => $value) {
     // Check if the parameter starts with 'cost_' and is not empty
     if (substr($key, 0, 5) === 'cost_' && $value !== '') {
         // Extract the ID from the parameter name
-        $id = substr($key, 5);
+        $id = mysqli_real_escape_string($con, substr($key, 5));
 		$value_temp = $value;
+		$user_id = '';
+		$user_id1 = '';
 		$log_query = "select * from optimised_table WHERE id='$id'";
 		$log_result = mysqli_query($con,$log_query);
 		if ($log_result && $row = $log_result->fetch_assoc()) {
@@ -48,8 +50,8 @@ foreach ($_POST as $key => $value) {
 			}
 		}
     }
-	echo "<script>window.location.href = '../Performa.php';</script>";
 }
+echo "<script>window.location.href = '../Performa.php';</script>";
 ?>
 
 <?php require('Fullui.php');  ?>

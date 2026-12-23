@@ -41,7 +41,7 @@ require('Header.php');
 							</br></br>
 							
                                  <div class="table-responsive">
-									<form method="post" action="api/saveCost.php">
+									<form method="post" action="api/saveCost.php" onsubmit="var btn = this.querySelector('button[type=submit]'); if(btn){btn.disabled = true;}">
                                     <table id="export_table" class="table">
                                         <thead>
                                             <tr>
@@ -105,7 +105,7 @@ require('Header.php');
 										?>
                                         </tbody>
                                     </table>
-									<button class="btn btn-info btn-block pull-right" style="width:25%;margin-right:20px">Save</button>
+									<button type="submit" class="btn btn-info btn-block pull-right" style="width:25%;margin-right:20px">Save</button>
 									</form>
                                   </div>
                                 </div>

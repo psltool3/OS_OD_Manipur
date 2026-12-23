@@ -41,7 +41,7 @@ require('Header.php');
 							</br></br>
 							
                                  <div class="table-responsive">
-									<form method="post" action="api/saveCostLeg1.php">
+									<form method="post" action="api/saveCostLeg1.php" onsubmit="var btn = this.querySelector('button[type=submit]'); if(btn){btn.disabled = true;}">
                                     <table id="export_table" class="table">
                                         <thead>
                                             <tr>
@@ -71,10 +71,6 @@ require('Header.php');
 											$qkm_optimised = 0;
 											$averagedistance = 0;
 											
-											$query_fps = "SELECT SUM(storage) FROM fci_leg1_".$id;
-											$result_fps = mysqli_query($con,$query_fps);
-											$row_fps = mysqli_fetch_assoc($result_fps);
-											
 											$tablename = "optimiseddata_leg1_".$id;
 
 											$query = "SELECT * FROM ".$tablename." WHERE 1";
@@ -92,7 +88,7 @@ require('Header.php');
 												$allocation = $allocation + (float)$row["quantity"];
 												$qkm = $qkm + (float)$row["quantity"] * (float)$row["distance"];
 											}
-											$averagedistanceoptimised = round($qkm_optimised/$allocation,2);
+											$averagedistanceoptimised = ($allocation > 0) ? round($qkm_optimised/$allocation,2) : 0;
 											$qkm = round($qkm,2);
 
 											$reset = "<input class='btn btn-info btn-block' style='width:50%' onclick='resetFunction(\"".$id."\")' value='Reset'></input>";
@@ -109,7 +105,7 @@ require('Header.php');
 										?>
                                         </tbody>
                                     </table>
-									<button class="btn btn-info btn-block pull-right" style="width:25%;margin-right:20px">Save</button>
+									<button type="submit" class="btn btn-info btn-block pull-right" style="width:25%;margin-right:20px">Save</button>
 									</form>
                                   </div>
                                 </div>
@@ -177,7 +173,7 @@ require('Header.php');
 			form.submit();
 		}
 
-		document.getElementById('popup').style.display = 'none';
+		//document.getElementById('popup').style.display = 'none';
 	
 		function hidePopup() {
             document.getElementById('popup').style.display = 'none';

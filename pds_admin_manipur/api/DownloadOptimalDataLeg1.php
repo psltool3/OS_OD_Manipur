@@ -32,13 +32,8 @@ if (isset($_GET['format'])) {
     $format = $_GET['format'];
 	$district = isset($_GET['district']) ? $_GET['district'] : '';
     
-    if (isset($_GET['page']) && $_GET['page'] === 'optimised') {
-        $columns = ["scenario","from","from_state","from_id","from_name","from_district","from_lat","from_long","to","to_state","to_id","to_name","to_district","to_lat","to_long","commodity","quantity","distance","Remarks"];
-        $columns_pdf = ["scenario","from","from_id","from_name","from_district","from_lat","from_long","to","to_id","to_name","to_district","to_lat","to_long","commodity","quantity","distance","Remarks"];
-    } else {
-        $columns = ["scenario","from","from_state","from_id","from_name","from_district","from_lat","from_long","to","to_state","to_id","to_name","to_district","to_lat","to_long","commodity","quantity","distance","Remarks","status"];
-        $columns_pdf = ["scenario","from","from_id","from_name","from_district","from_lat","from_long","to","to_id","to_name","to_district","to_lat","to_long","commodity","quantity","distance","Remarks","status"];
-    }
+    $columns = ["scenario","from","from_state","from_id","from_name","from_district","from_lat","from_long","to","to_state","to_id","to_name","to_district","to_lat","to_long","commodity","quantity","distance","Remarks"];
+    $columns_pdf = ["scenario","from","from_id","from_name","from_district","from_lat","from_long","to","to_id","to_name","to_district","to_lat","to_long","commodity","quantity","distance","Remarks"];
 
     $query = "SELECT * FROM optimised_table_leg1 WHERE month='$month' AND year='$year'";
 	$result = mysqli_query($con,$query);
@@ -102,11 +97,6 @@ if (isset($_GET['format'])) {
 				$row["from_id"] = $row['new_id_district'];
 				$row["from_name"] = $row['new_name_district'];
 				$row["distance"] = $row['new_distance_district'];
-			}
-			if (empty($row['status']) || strtolower(trim($row['status'])) != 'implemented') {
-				$row['status'] = 'Not Implemented';
-			} else {
-				$row['status'] = 'Implemented';
 			}
 
             // Populate Remarks from Reason for not Approve (reason_admin, or fallback to reason_district)
@@ -196,8 +186,7 @@ if (isset($_GET['format'])) {
                 "commodity" => "Commodity",
                 "quantity" => "Qty(Qtl)",
                 "distance" => "Dist(Km)",
-                "Remarks" => "Remarks",
-                "status" => "Status"
+                "Remarks" => "Remarks"
             ];
 
             // Column width allocation for PDF (total: 280mm, with 40mm fixed width for Remarks)
@@ -218,8 +207,7 @@ if (isset($_GET['format'])) {
                 "commodity" => 14,
                 "quantity" => 13,
                 "distance" => 12,
-                "Remarks" => 40, // FIXED WIDTH FOR REMARKS
-                "status" => 13
+                "Remarks" => 40 // FIXED WIDTH FOR REMARKS
             ];
 
             $pdfHeaders = [];

@@ -1,0 +1,18 @@
+[2026-12-23 13:09:19] User -> District added ->admin@pds| Requested JSON -> {"name":"AKshay"}
+[2026-12-23 13:11:38] User -> District added ->admin@pds| Requested JSON -> {"name":"akshy"}
+[2026-12-23 13:27:59] User -> Cost for leg2 Added ->admin@pds| Requested JSON -> {"cost_UNTluMQHNTFF7s":"775"} | 2026 | oct
+[2026-12-23 13:29:00] {"id":"UNTluMQHNTFF7s"}
+[2026-12-23 13:29:00] User -> Cost for leg2 Reset ->admin@pds| Requested JSON -> {"id":"UNTluMQHNTFF7s"} | 
+[2026-12-23 13:29:03] User -> Cost for leg2 Added ->admin@pds| Requested JSON -> {"cost_UNTluMQHNTFF7s":"7857"} | 2026 | oct
+[2026-12-23 13:37:32] User -> Cost for leg1 Added ->admin@pds| Requested JSON -> {"cost_rJXQPpvdPLt7TA":"","cost_HgHfC5hzblqHTJ":"","cost_GcUFlD4X6lLjiD":"","cost_LsguJtwcbUxkqg":"","cost_jtZCocAeV3b7lT":"","cost_6YVb0ofiPp5CkO":"5467576"} | 2026 | oct
+[2026-12-23 13:37:33] User -> Cost for leg1 Reset ->admin@pds| Requested JSON -> {"id":"6YVb0ofiPp5CkO"} | 
+[2026-12-23 13:37:35] User -> Cost for leg1 Added ->admin@pds| Requested JSON -> {"cost_rJXQPpvdPLt7TA":"","cost_HgHfC5hzblqHTJ":"","cost_GcUFlD4X6lLjiD":"","cost_LsguJtwcbUxkqg":"","cost_jtZCocAeV3b7lT":"","cost_6YVb0ofiPp5CkO":"56757"} | 2026 | oct
+[2026-12-23 13:37:37] User -> Cost for leg1 Reset ->admin@pds| Requested JSON -> {"id":"6YVb0ofiPp5CkO"} | 
+[2026-12-23 13:38:31] User -> Warehouse added ->admin@pds| Requested JSON -> {"name":"Akshay","type":"motorable","latitude":"11","storage":"90","district":"BISHNUPUR","id":"999999","warehousetype":"swc","longitude":"90"}
+[2026-12-23 13:39:08] User -> Warehouse deleted -> admin@pds| Requested JSON -> {"uid":"WH_6b2b817fa80e"} | Akshay
+[2026-12-23 13:39:29] User -> Warehouse added ->admin@pds| Requested JSON -> {"name":"Akshay","type":"motorable","latitude":"11","storage":"90","district":"BISHNUPUR","id":"111","warehousetype":"swc","longitude":"90"}
+[2026-12-23 13:43:29] User -> Save Data | approve admin change same (keep system generated) ->admin@pds| 14608337 - 127500300206 - FRice
+[2026-12-23 13:44:39] Admin User -> Reset Row Data | admin@pds | 14608337 - 127500300206 - FRice
+[2026-12-23 13:44:52] User -> Save Data | approve admin change same (keep system generated) ->admin@pds| 14608337 - 127500300206 - FRice
+[2026-12-23 14:16:51] {"id":"UNTluMQHNTFF7s"}
+[2026-12-23 14:16:51] User -> Cost for leg2 Reset ->admin@pds| Requested JSON -> {"id":"UNTluMQHNTFF7s"} | 

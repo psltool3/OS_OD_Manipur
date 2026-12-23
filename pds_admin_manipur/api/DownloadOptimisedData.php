@@ -130,7 +130,7 @@ if (isset($_GET['format'])) {
                 $row["from_id"] = $row['new_id_admin'];
                 $row["from_name"] = $row['new_name_admin'];
                 $row["distance"] = $row['new_distance_admin'];
-            } else if (($row['new_id_district'] != null && $row['new_id_district'] != "" && $row['new_id_district'] != "0") && ($row['approve_admin'] == "yes" || (isset($row['district_change_approve']) && $row['district_change_approve'] == "yes"))) {
+            } else if (($row['new_id_district'] != null && $row['new_id_district'] != "" && $row['new_id_district'] != "0") && ((isset($row['district_change_approve']) && $row['district_change_approve'] == "yes") || ($row['approve_admin'] == "yes" && (!isset($row['district_change_approve']) || $row['district_change_approve'] != "no")))) {
                 $new_id = $row['new_id_district'];
                 if (isset($warehouses[$new_id])) {
                     $row["from_lat"] = $warehouses[$new_id]['latitude'];
